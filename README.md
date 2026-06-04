@@ -44,3 +44,11 @@ app.js      ← SVG rendering + pointer events + animation glue
 ## ライセンス
 
 MIT. See [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/bezier-editor/
+- 📝 記事: https://qiita.com/sen-ltd/items/f5f7a17b2550901a5430
+- 📝 dev.to: https://dev.to/sendotltd/building-a-visual-cubic-bezier-editor-in-500-lines-why-browsers-binary-search-the-inverse-1ci0
+<!-- /sen-publish:links -->
