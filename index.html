@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubic-Bezier Editor</title>
+    <meta name="description" content="Visual cubic-bezier easing editor with draggable handles. Drag the control points, watch the curve update, see the CSS, run a live preview. Vanilla JS, no build step." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>cubic-bezier editor</h1>
+      <p class="subtitle">
+        Drag the two control points to shape an easing curve. The CSS function appears below the canvas, and the box on the right animates with it so you can feel the difference. Pure cubic-bezier math; no build step, no dependencies.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel-row">
+        <div class="panel curve-panel">
+          <h2>Curve</h2>
+          <div class="curve-stage">
+            <svg id="curveSvg" viewBox="-40 -120 480 480" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="quad-row">
+            <span class="quad-label">cubic-bezier(</span>
+            <input id="x1" class="quad-input" type="number" step="0.01" />
+            <span>,</span>
+            <input id="y1" class="quad-input" type="number" step="0.01" />
+            <span>,</span>
+            <input id="x2" class="quad-input" type="number" step="0.01" />
+            <span>,</span>
+            <input id="y2" class="quad-input" type="number" step="0.01" />
+            <span class="quad-label">)</span>
+          </div>
+          <div class="css-row">
+            <code id="cssOut" class="css-out"></code>
+            <button id="copyBtn" class="copy">Copy</button>
+          </div>
+        </div>
+
+        <div class="panel preview-panel">
+          <h2>Preview</h2>
+          <div class="preview-stage">
+            <div id="previewBox" class="preview-box"></div>
+          </div>
+          <div class="controls-row">
+            <label class="control">
+              <span class="label">Duration</span>
+              <input id="duration" type="range" min="200" max="3000" step="100" value="1200" />
+              <span id="durValue" class="value">1200ms</span>
+            </label>
+            <button id="replayBtn" class="replay">↻ Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel presets-panel">
+        <h2>Presets</h2>
+        <div class="presets" id="presets"></div>
+      </section>
+
+      <section class="panel notes-panel">
+        <h2>What the math is doing</h2>
+        <ul>
+          <li><strong>Two anchors, two handles.</strong> P0 = (0, 0) and P3 = (1, 1) are fixed; you control P1 = (x1, y1) and P2 = (x2, y2).</li>
+          <li><strong>x's are clamped, y's aren't.</strong> Per CSS spec, x1 and x2 must lie in [0, 1]. y1 and y2 can be negative or above 1 — that's how <em>back-out</em> and spring-style overshoot easings work.</li>
+          <li><strong>Time is x, progress is y.</strong> Browsers solve: given the elapsed normalised time x, what value of t makes <code>bezierX(t) = x</code>? Then they emit <code>bezierY(t)</code> as the eased progress.</li>
+          <li><strong>The inverse needs a numeric solver.</strong> Cubic-bezier has no closed-form inverse, so browsers (and this tool) do a binary search on t. 20 iterations gives sub-pixel precision on any practical canvas.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          Pure bezier math + presets in <code>bezier.js</code> (18 tests, <code>node --test</code>). SVG drawing + interaction in <code>app.js</code>. No build step, no dependencies.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
